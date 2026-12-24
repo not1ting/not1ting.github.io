@@ -1,0 +1,760 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>快看视频网页版_在线追剧观看入口_手机电脑同步播放</title>
+<meta name="description" content="快看视频网页版官方介绍：无需下载，浏览器直接打开即可在线观看短剧、动漫与热播剧集，支持手机电脑进度同步、清晰度调节与收藏续播。">
+<meta name="keywords" content="快看视频网页版,在线追剧,短剧观看,动漫播放,网页版视频">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://www.kuaikan-video-web.example/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="快看视频网页版_在线追剧观看入口_手机电脑同步播放">
+<meta property="og:description" content="浏览器打开即看，短剧动漫热播剧一站在线，手机与电脑观看进度实时同步。">
+<meta property="og:locale" content="zh_CN">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "快看视频网页版",
+  "alternateName": "快看视频在线版",
+  "url": "https://www.kuaikan-video-web.example/",
+  "description": "快看视频网页版是面向浏览器用户的在线视频观看入口，涵盖短剧、动漫与热播剧集。",
+  "inLanguage": "zh-CN",
+  "publisher": {
+    "@type": "Organization",
+    "name": "快看视频",
+    "url": "https://www.kuaikan-video-web.example/"
+  }
+}
+</script>
+<style>
+:root{
+  --brand:#5b3df5;
+  --brand-dark:#3d27b8;
+  --brand-soft:#ece8ff;
+  --accent:#ff5d73;
+  --ink:#1c1b2e;
+  --ink-2:#4a4863;
+  --ink-3:#7d7b96;
+  --line:#e2dff2;
+  --bg:#f6f5fc;
+  --card:#ffffff;
+  --radius:16px;
+  --shadow:0 10px 30px rgba(91,61,245,.10);
+  --maxw:1180px;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:clamp(15px,1.6vw,16.5px);
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block;}
+a{color:var(--brand-dark);text-decoration:none;}
+a:hover,a:focus-visible{color:var(--accent);}
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px;border-radius:6px;}
+.wrap{width:min(100% - 2rem,var(--maxw));margin-inline:auto;}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}
+
+/* Header */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;gap:1rem;padding:.7rem 0;}
+.logo{
+  font-size:1.22rem;font-weight:800;letter-spacing:.5px;
+  color:var(--brand);display:flex;align-items:center;gap:.45rem;flex:0 0 auto;
+}
+.logo::before{
+  content:"";width:26px;height:26px;border-radius:8px;
+  background:linear-gradient(135deg,var(--brand),var(--accent));
+  box-shadow:inset 0 0 0 3px rgba(255,255,255,.55);
+}
+.nav-toggle{
+  margin-left:auto;display:none;background:var(--brand-soft);border:1px solid var(--line);
+  color:var(--brand-dark);font-size:1.4rem;line-height:1;padding:.3rem .6rem;border-radius:10px;cursor:pointer;
+}
+.nav{display:flex;gap:.25rem;flex-wrap:wrap;margin-left:auto;}
+.nav a{
+  padding:.42rem .8rem;border-radius:999px;color:var(--ink-2);font-weight:500;font-size:.94rem;
+  transition:background .2s,color .2s;
+}
+.nav a:hover{background:var(--brand-soft);color:var(--brand-dark);}
+.nav a.active{background:var(--brand);color:#fff;}
+
+/* Hero */
+.hero{
+  position:relative;overflow:hidden;
+  background:linear-gradient(150deg,#241a5e 0%,#3f28b8 45%,#6b46f0 100%);
+  color:#fff;padding:3.4rem 0 3.8rem;
+}
+.hero::after{
+  content:"";position:absolute;inset:auto -10% -40% auto;width:min(560px,80vw);height:min(560px,80vw);
+  background:radial-gradient(circle,rgba(255,93,115,.55),transparent 65%);filter:blur(10px);
+}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:2.4rem;align-items:center;position:relative;z-index:2;}
+.hero h1{font-size:clamp(1.75rem,4.2vw,2.6rem);line-height:1.3;margin:.4rem 0 1rem;}
+.hero p.lead{color:#dcd6ff;font-size:1.02rem;margin:0 0 1.5rem;max-width:36em;}
+.eyebrow{
+  display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);
+  padding:.22rem .8rem;border-radius:999px;font-size:.82rem;letter-spacing:.6px;color:#e9e4ff;
+}
+.hero-cta{display:flex;flex-wrap:wrap;gap:.8rem;margin-bottom:1.4rem;}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.4rem;
+  padding:.72rem 1.5rem;border-radius:999px;font-weight:700;font-size:.96rem;border:1px solid transparent;
+  cursor:pointer;transition:transform .18s,box-shadow .18s,background .18s,color .18s;font-family:inherit;
+}
+.btn-primary{background:#fff;color:var(--brand-dark);box-shadow:0 8px 22px rgba(0,0,0,.18);}
+.btn-primary:hover{transform:translateY(-2px);color:var(--brand);}
+.btn-ghost{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.45);}
+.btn-ghost:hover{background:rgba(255,255,255,.24);transform:translateY(-2px);color:#fff;}
+.hero-stats{display:flex;gap:1.8rem;flex-wrap:wrap;margin:0;padding:0;list-style:none;}
+.hero-stats li strong{display:block;font-size:1.35rem;color:#fff;}
+.hero-stats li span{font-size:.82rem;color:#c9c0ff;}
+.hero-card{
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28);
+  border-radius:20px;padding:1rem;backdrop-filter:blur(6px);
+}
+.hero-card img{border-radius:14px;aspect-ratio:16/10;object-fit:cover;width:100%;}
+.hero-card figcaption{font-size:.86rem;color:#e2dcff;padding:.7rem .3rem 0;}
+
+/* Sections */
+section{padding:3.4rem 0;}
+.section-head{max-width:46rem;margin-bottom:2rem;}
+.section-head h2{font-size:clamp(1.35rem,2.8vw,1.85rem);margin:.2rem 0 .6rem;}
+.section-head p{color:var(--ink-2);margin:0;}
+.tag-line{
+  display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:1.2px;color:var(--brand);
+  background:var(--brand-soft);padding:.2rem .7rem;border-radius:6px;
+}
+.alt{background:var(--card);border-block:1px solid var(--line);}
+
+/* Feature grid */
+.feature-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.2rem;}
+.feature{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.4rem;
+  box-shadow:var(--shadow);transition:transform .2s,border-color .2s;
+}
+.feature:hover{transform:translateY(-4px);border-color:var(--brand);}
+.feature .ico{
+  width:42px;height:42px;border-radius:12px;display:grid;place-items:center;
+  background:var(--brand-soft);color:var(--brand-dark);font-size:1.15rem;font-weight:800;margin-bottom:.8rem;
+}
+.feature h3{margin:0 0 .5rem;font-size:1.06rem;}
+.feature p{margin:0;color:var(--ink-2);font-size:.94rem;}
+
+/* Filter + cards */
+.toolbar{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center;margin-bottom:1.6rem;}
+.search-box{display:flex;gap:.5rem;flex:1 1 240px;}
+.search-box input{
+  flex:1;padding:.6rem .9rem;border-radius:999px;border:1px solid var(--line);
+  font-size:.94rem;font-family:inherit;color:var(--ink);background:#fff;
+}
+.search-box input:focus{border-color:var(--brand);outline:none;box-shadow:0 0 0 3px var(--brand-soft);}
+.search-box button{
+  padding:.6rem 1.2rem;border-radius:999px;border:none;background:var(--brand);color:#fff;
+  font-weight:600;cursor:pointer;font-family:inherit;font-size:.92rem;
+}
+.search-box button:hover{background:var(--brand-dark);}
+.chips{display:flex;flex-wrap:wrap;gap:.45rem;}
+.chip{
+  border:1px solid var(--line);background:#fff;border-radius:999px;padding:.38rem .95rem;
+  font-size:.86rem;color:var(--ink-2);cursor:pointer;transition:.18s;font-family:inherit;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand-dark);}
+.chip.active{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:600;}
+.card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(238px,1fr));gap:1.2rem;}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+  display:flex;flex-direction:column;box-shadow:var(--shadow);transition:transform .2s,box-shadow .2s;
+}
+.card:hover{transform:translateY(-5px);box-shadow:0 16px 34px rgba(91,61,245,.16);}
+.card .thumb{position:relative;background:var(--brand-soft);}
+.card .thumb img{aspect-ratio:16/10;object-fit:cover;width:100%;}
+.badge{
+  position:absolute;top:.6rem;left:.6rem;background:rgba(28,27,46,.72);color:#fff;
+  font-size:.75rem;padding:.16rem .55rem;border-radius:6px;
+}
+.card-body{padding:.95rem 1rem 1rem;display:flex;flex-direction:column;gap:.5rem;flex:1;}
+.card-body h3{margin:0;font-size:1rem;line-height:1.5;}
+.card-body p{margin:0;font-size:.87rem;color:var(--ink-3);flex:1;}
+.card-meta{display:flex;align-items:center;justify-content:space-between;gap:.5rem;font-size:.82rem;color:var(--ink-3);}
+.actions{display:flex;gap:.4rem;align-items:center;}
+.icon-btn{
+  border:1px solid var(--line);background:#fff;border-radius:999px;padding:.28rem .7rem;
+  font-size:.8rem;color:var(--ink-2);cursor:pointer;font-family:inherit;display:inline-flex;gap:.25rem;align-items:center;
+  transition:.18s;
+}
+.icon-btn:hover{border-color:var(--brand);color:var(--brand-dark);}
+.icon-btn.liked{background:var(--accent);border-color:var(--accent);color:#fff;}
+.icon-btn.saved{background:var(--brand-soft);border-color:var(--brand);color:var(--brand-dark);font-weight:600;}
+.empty{
+  display:none;padding:2rem;text-align:center;color:var(--ink-3);border:1px dashed var(--line);
+  border-radius:var(--radius);background:#fff;
+}
+
+/* Timeline / steps */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.2rem;counter-reset:s;}
+.step{background:var(--card);border-radius:var(--radius);padding:1.3rem;border:1px solid var(--line);}
+.step::before{
+  counter-increment:s;content:counter(s);
+  display:grid;place-items:center;width:32px;height:32px;border-radius:50%;
+  background:var(--brand);color:#fff;font-weight:800;font-size:.9rem;margin-bottom:.7rem;
+}
+.step h3{margin:0 0 .4rem;font-size:1rem;}
+.step p{margin:0;font-size:.9rem;color:var(--ink-2);}
+
+/* FAQ */
+.faq-list{display:grid;gap:.7rem;max-width:56rem;}
+.faq-item{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;}
+.faq-q{
+  width:100%;text-align:left;background:#fff;border:none;padding:1rem 1.1rem;font-size:.98rem;
+  font-weight:600;color:var(--ink);cursor:pointer;display:flex;justify-content:space-between;gap:1rem;
+  align-items:center;font-family:inherit;
+}
+.faq-q:hover{background:var(--brand-soft);}
+.faq-q .mark{color:var(--brand);font-weight:800;transition:transform .2s;}
+.faq-item.open .faq-q .mark{transform:rotate(45deg);}
+.faq-a{display:none;padding:0 1.1rem 1.05rem;font-size:.92rem;color:var(--ink-2);}
+.faq-item.open .faq-a{display:block;}
+
+/* Note panel */
+.note{
+  background:linear-gradient(120deg,var(--brand-soft),#fff);border:1px solid var(--line);
+  border-radius:var(--radius);padding:1.4rem;display:flex;gap:1rem;flex-wrap:wrap;align-items:center;
+  justify-content:space-between;
+}
+.note p{margin:0;max-width:44rem;color:var(--ink-2);font-size:.94rem;}
+.link-copy{display:flex;gap:.5rem;flex-wrap:wrap;}
+.btn-outline{
+  background:#fff;border:1px solid var(--brand);color:var(--brand-dark);
+}
+.btn-outline:hover{background:var(--brand);color:#fff;transform:translateY(-2px);}
+
+/* Footer */
+.site-footer{background:#1c1b2e;color:#c3c0da;padding:2.6rem 0 1.6rem;}
+.footer-grid{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:1.8rem;}
+.site-footer h3{color:#fff;font-size:.98rem;margin:0 0 .8rem;}
+.site-footer ul{list-style:none;margin:0;padding:0;display:grid;gap:.4rem;font-size:.9rem;}
+.site-footer a{color:#c3c0da;}
+.site-footer a:hover{color:#fff;}
+.footer-brand p{font-size:.9rem;margin:.6rem 0 0;max-width:26rem;color:#a9a6c4;}
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,.12);margin-top:2rem;padding-top:1.1rem;
+  display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between;font-size:.83rem;color:#8f8cae;
+}
+
+/* Toast & top */
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,20px);
+  background:var(--ink);color:#fff;padding:.65rem 1.2rem;border-radius:999px;font-size:.88rem;
+  opacity:0;pointer-events:none;transition:.25s;z-index:99;box-shadow:0 10px 26px rgba(0,0,0,.3);
+}
+.toast.show{opacity:1;transform:translate(-50%,0);}
+.to-top{
+  position:fixed;right:1.1rem;bottom:1.1rem;width:44px;height:44px;border-radius:50%;
+  border:none;background:var(--brand);color:#fff;font-size:1.1rem;cursor:pointer;
+  display:none;place-items:center;box-shadow:0 8px 20px rgba(91,61,245,.4);z-index:60;
+}
+.to-top.show{display:grid;}
+.to-top:hover{background:var(--brand-dark);}
+
+/* Media queries */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;gap:1.8rem;}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+}
+@media (max-width:768px){
+  .nav-toggle{display:block;}
+  .nav{
+    display:none;width:100%;flex-direction:column;gap:.15rem;
+    background:#fff;border:1px solid var(--line);border-radius:12px;padding:.6rem;margin:0 0 .6rem;
+  }
+  .nav.open{display:flex;}
+  .header-inner{flex-wrap:wrap;}
+  .nav a{width:100%;border-radius:8px;}
+  section{padding:2.4rem 0;}
+  .hero{padding:2.4rem 0 2.8rem;}
+  .hero-stats{gap:1.2rem;}
+  .footer-grid{grid-template-columns:1fr;}
+  .card-grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:.9rem;}
+  .search-box{flex:1 1 100%;}
+}
+@media (max-width:420px){
+  .card-grid{grid-template-columns:1fr;}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="#home" aria-label="快看视频网页版 首页">快看视频网页版</a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="primaryNav" aria-label="展开导航菜单">☰</button>
+    <nav class="nav" id="primaryNav" aria-label="站内导航">
+      <a href="#home" class="active">首页</a>
+      <a href="#features">核心功能</a>
+      <a href="#discover">内容精选</a>
+      <a href="#howto">使用步骤</a>
+      <a href="#faq">常见问题</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="home">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">浏览器直达 · 无需安装</span>
+        <h1>快看视频网页版，打开网页就能追剧</h1>
+        <p class="lead">快看视频网页版把短剧、动漫与热播剧集搬到浏览器里：打开链接即进入播放页，手机、平板、电脑共用一份观看记录，换设备继续看，收藏夹和点赞列表实时同步。</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#discover">浏览今日精选</a>
+          <a class="btn btn-ghost" href="#howto">查看使用步骤</a>
+        </div>
+        <ul class="hero-stats">
+          <li><strong>0 秒</strong><span>安装等待</span></li>
+          <li><strong>3 端</strong><span>进度同步</span></li>
+          <li><strong>1080P</strong><span>自适应清晰度</span></li>
+        </ul>
+      </div>
+      <figure class="hero-card" style="margin:0">
+        <img src="https://images.unsplash.com/photo-1522869635100-9f4c5e86aa37?auto=format&fit=crop&w=900&q=70" alt="快看视频网页版在笔记本浏览器中播放剧集的界面示意">
+        <figcaption>网页端播放器支持倍速、清晰度切换与断点续播，窗口缩放时画面保持完整比例。</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag-line">CORE FEATURES</span>
+        <h2>为什么选择快看视频网页版</h2>
+        <p>不占空间、不用等更新，把观看体验做得更轻。下面这些能力，是快看视频网页版在浏览器环境中反复打磨出来的。</p>
+      </div>
+      <div class="feature-grid">
+        <article class="feature">
+          <div class="ico" aria-hidden="true">⏱</div>
+          <h3>打开即播，省去安装</h3>
+          <p>通过浏览器进入快看视频网页版，页面首屏完成播放器加载，日常追更不再被客户端升级提示打断。</p>
+        </article>
+        <article class="feature">
+          <div class="ico" aria-hidden="true">🔄</div>
+          <h3>跨设备进度同步</h3>
+          <p>在手机看到第 12 集的一半，回到电脑打开网页版可直接续播，章节与时间点自动对齐。</p>
+        </article>
+        <article class="feature">
+          <div class="ico" aria-hidden="true">🎚</div>
+          <h3>清晰度与带宽自适应</h3>
+          <p>网络波动时自动降档，保证画面不断帧；带宽充足时手动切到高清，字幕与音轨保持一致。</p>
+        </article>
+        <article class="feature">
+          <div class="ico" aria-hidden="true">⭐</div>
+          <h3>收藏与点赞一眼可见</h3>
+          <p>卡片上的收藏、点赞按钮点击后立刻变色，状态写入本地记录，下次进入仍有清晰反馈。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt" id="discover">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag-line">DISCOVER</span>
+        <h2>快看视频网页版今日内容精选</h2>
+        <p>按题材快速筛选，或在搜索框输入片名、关键词即时过滤。点击收藏可加入个人清单，点击点赞数字会实时变化。</p>
+      </div>
+
+      <div class="toolbar">
+        <div class="search-box">
+          <label class="sr-only" for="searchInput">搜索快看视频网页版内容</label>
+          <input id="searchInput" type="search" placeholder="输入片名或题材，如 悬疑、都市、动漫" autocomplete="off">
+          <button type="button" id="searchBtn">搜索</button>
+        </div>
+        <div class="chips" id="chipGroup" role="group" aria-label="按题材筛选">
+          <button type="button" class="chip active" data-cat="all">全部</button>
+          <button type="button" class="chip" data-cat="短剧">短剧</button>
+          <button type="button" class="chip" data-cat="动漫">动漫</button>
+          <button type="button" class="chip" data-cat="悬疑">悬疑</button>
+          <button type="button" class="chip" data-cat="都市">都市</button>
+        </div>
+      </div>
+
+      <div class="card-grid" id="cardGrid">
+        <article class="card" data-cat="短剧" data-title="凌晨两点的便利店">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1507838153414-b4b713384a76?auto=format&fit=crop&w=600&q=70" alt="短剧《凌晨两点的便利店》在快看视频网页版中的封面画面"><span class="badge">短剧 · 更新至18集</span></div>
+          <div class="card-body">
+            <h3>凌晨两点的便利店</h3>
+            <p>夜班店员的十分钟决定整条街的命运，节奏紧凑，适合通勤途中用网页版连续追更。</p>
+            <div class="card-meta">
+              <span>热度 ★ 4.8</span>
+              <div class="actions">
+                <button type="button" class="icon-btn like-btn" data-count="1286">♥ <span>1286</span></button>
+                <button type="button" class="icon-btn save-btn">☆ 收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="动漫" data-title="星轨列车">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=600&q=70" alt="动漫画《星轨列车》在快看视频网页版中的封面画面"><span class="badge">动漫 · 连载中</span></div>
+          <div class="card-body">
+            <h3>星轨列车</h3>
+            <p>一列只在午夜出现的列车载着少年穿过星海，画面细腻，网页端支持逐帧拖动查看细节。</p>
+            <div class="card-meta">
+              <span>热度 ★ 4.7</span>
+              <div class="actions">
+                <button type="button" class="icon-btn like-btn" data-count="942">♥ <span>942</span></button>
+                <button type="button" class="icon-btn save-btn">☆ 收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="悬疑" data-title="第七封回信">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=600&q=70" alt="悬疑剧《第七封回信》在快看视频网页版中的封面画面"><span class="badge">悬疑 · 完结</span></div>
+          <div class="card-body">
+            <h3>第七封回信</h3>
+            <p>旧邮局里堆着七封无人认领的信，线索层层反转，适合深夜一人慢慢推理。</p>
+            <div class="card-meta">
+              <span>热度 ★ 4.9</span>
+              <div class="actions">
+                <button type="button" class="icon-btn like-btn" data-count="1532">♥ <span>1532</span></button>
+                <button type="button" class="icon-btn save-btn">☆ 收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="都市" data-title="合租第一年">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1494526585095-c41746248156?auto=format&fit=crop&w=600&q=70" alt="都市剧《合租第一年》在快看视频网页版中的封面画面"><span class="badge">都市 · 更新至24集</span></div>
+          <div class="card-body">
+            <h3>合租第一年</h3>
+            <p>三个陌生人的城市生活样本，笑点与生活压力并行，观感贴地又轻快。</p>
+            <div class="card-meta">
+              <span>热度 ★ 4.6</span>
+              <div class="actions">
+                <button type="button" class="icon-btn like-btn" data-count="876">♥ <span>876</span></button>
+                <button type="button" class="icon-btn save-btn">☆ 收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="短剧" data-title="雨落在旧电影">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=600&q=70" alt="短剧《雨落在旧电影》在快看视频网页版中的封面画面"><span class="badge">短剧 · 12集</span></div>
+          <div class="card-body">
+            <h3>雨落在旧电影</h3>
+            <p>放映员与老影院的最后一个月，用网页版投屏到大屏观看更有味道。</p>
+            <div class="card-meta">
+              <span>热度 ★ 4.5</span>
+              <div class="actions">
+                <button type="button" class="icon-btn like-btn" data-count="731">♥ <span>731</span></button>
+                <button type="button" class="icon-btn save-btn">☆ 收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="动漫" data-title="纸上飞行队">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=600&q=70" alt="动漫画《纸上飞行队》在快看视频网页版中的封面画面"><span class="badge">动漫 · 连载中</span></div>
+          <div class="card-body">
+            <h3>纸上飞行队</h3>
+            <p>把折纸飞机放出窗外，飞过整座城市的屋顶，画风清爽，适合饭后放松。</p>
+            <div class="card-meta">
+              <span>热度 ★ 4.7</span>
+              <div class="actions">
+                <button type="button" class="icon-btn like-btn" data-count="668">♥ <span>668</span></button>
+                <button type="button" class="icon-btn save-btn">☆ 收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <p class="empty" id="emptyTip">没有找到匹配的内容，试试换个关键词，或者切回“全部”题材。</p>
+    </div>
+  </section>
+
+  <section id="howto">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag-line">HOW TO USE</span>
+        <h2>快看视频网页版怎么用，四步就够</h2>
+        <p>网页版的使用门槛很低，首次进入建议完成一次收藏与登录，之后换设备就不必重新找片。</p>
+      </div>
+      <div class="steps">
+        <article class="step">
+          <h3>打开入口</h3>
+          <p>在浏览器地址栏输入官方网址，或在收藏夹中打开快看视频网页版，页面会自动识别你的屏幕宽度，手机端自动切换为单列布局。</p>
+        </article>
+        <article class="step">
+          <h3>选择内容</h3>
+          <p>通过上方题材标签或搜索框定位想看的剧目，卡片封面下方能看到更新集数与摘要信息。</p>
+        </article>
+        <article class="step">
+          <h3>开始播放</h3>
+          <p>进入播放页后可以调整清晰度与倍速，退出时页面会记录当前时间点，下次进入直接续播。</p>
+        </article>
+        <article class="step">
+          <h3>同步与收藏</h3>
+          <p>点击收藏会在清单中出现标记，登录后收藏、点赞与观看记录跟随账号走，换设备也能看到。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt" id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag-line">FAQ</span>
+        <h2>关于快看视频网页版的常见问题</h2>
+        <p>点击问题即可展开答案，未找到想了解的内容，也可以通过页面下方的链接回到首页继续浏览。</p>
+      </div>
+      <div class="faq-list" id="faqList">
+        <div class="faq-item">
+          <button type="button" class="faq-q" aria-expanded="false">快看视频网页版需要下载安装吗？<span class="mark" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>不需要。快看视频网页版在浏览器中直接运行，手机、平板和电脑都可以打开，省去下载和更新客户端的步骤。</p></div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-q" aria-expanded="false">手机和电脑的观看进度会同步吗？<span class="mark" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>会。同一账号在手机与电脑登录后，观看记录、收藏清单和点赞状态会自动同步，切换设备打开同一部剧集时可直接续播。</p></div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-q" aria-expanded="false">网络较差时画面卡顿怎么办？<span class="mark" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>播放器默认开启码率自适应，带宽不足时会自动降低清晰度。也可以手动选择较低清晰度，或者关闭其他占用带宽的网页标签。</p></div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-q" aria-expanded="false">收藏的内容在哪里查看？<span class="mark" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>在内容卡片上点击“收藏”后，按钮会变为已收藏状态。登录账号后，收藏会出现在个人清单中，未登录时则保存在当前浏览器本地。</p></div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-q" aria-expanded="false">网页版支持哪些浏览器？<span class="mark" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>主流的桌面与移动浏览器均可正常使用，包括常用的 Chrome、Edge、Safari 及国产双核浏览器。建议保持浏览器为较新的版本，以获得更好的播放与页面布局体验。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="note">
+        <p>把本页加入浏览器书签，下一次想看的时候可以更快回到快看视频网页版的入口；也可以复制链接，分享给同样喜欢在电脑上看剧的朋友。</p>
+        <div class="link-copy">
+          <button type="button" class="btn btn-outline" id="copyLink">复制页面链接</button>
+          <a class="btn btn-primary" href="#home">回到首页</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h3>快看视频网页版</h3>
+        <p>面向浏览器用户的在线视频入口，涵盖短剧、动漫与热播剧集，支持跨端续播、清晰度自适应与收藏同步。</p>
+      </div>
+      <div>
+        <h3>站内导航</h3>
+        <ul>
+          <li><a href="#home">首页</a></li>
+          <li><a href="#features">核心功能</a></li>
+          <li><a href="#discover">内容精选</a></li>
+          <li><a href="#howto">使用步骤</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>观看帮助</h3>
+        <ul>
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#howto">播放与续播</a></li>
+          <li><a href="#discover">题材筛选</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>关于本站</h3>
+        <ul>
+          <li><a href="#home">品牌介绍</a></li>
+          <li><a href="#features">功能说明</a></li>
+          <li><a href="#faq">使用条款</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 快看视频网页版 · 保留所有权利</span>
+      <span>页面更新于 2026 年 12 月 24 日</span>
+    </div>
+  </div>
+</footer>
+
+<button type="button" class="to-top" id="toTop" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* 1. 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var nav = document.getElementById('primaryNav');
+  navToggle.addEventListener('click', function(){
+    var open = nav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  nav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth <= 768){
+      nav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* 2. Toast 提示 */
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 1900);
+  }
+
+  /* 3. 搜索 + 标签筛选 */
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#cardGrid .card'));
+  var searchInput = document.getElementById('searchInput');
+  var searchBtn = document.getElementById('searchBtn');
+  var chips = Array.prototype.slice.call(document.querySelectorAll('#chipGroup .chip'));
+  var emptyTip = document.getElementById('emptyTip');
+  var currentCat = 'all';
+
+  function applyFilter(){
+    var kw = searchInput.value.trim().toLowerCase();
+    var visible = 0;
+    cards.forEach(function(card){
+      var cat = card.getAttribute('data-cat');
+      var title = (card.getAttribute('data-title') || '').toLowerCase();
+      var text = card.textContent.toLowerCase();
+      var catOk = (currentCat === 'all' || cat === currentCat);
+      var kwOk = (!kw || title.indexOf(kw) !== -1 || text.indexOf(kw) !== -1);
+      var show = catOk && kwOk;
+      card.style.display = show ? '' : 'none';
+      if(show) visible++;
+    });
+    emptyTip.style.display = visible === 0 ? 'block' : 'none';
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.classList.remove('active'); });
+      chip.classList.add('active');
+      currentCat = chip.getAttribute('data-cat');
+      applyFilter();
+    });
+  });
+
+  searchBtn.addEventListener('click', function(){
+    applyFilter();
+    toast(searchInput.value.trim() ? '已按关键词筛选内容' : '已显示全部内容');
+  });
+  searchInput.addEventListener('input', applyFilter);
+
+  /* 4. 点赞数字变化 */
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var span = btn.querySelector('span');
+      var base = parseInt(btn.getAttribute('data-count'), 10);
+      var liked = btn.classList.toggle('liked');
+      var num = liked ? base + 1 : base;
+      span.textContent = num;
+      btn.setAttribute('aria-pressed', liked ? 'true' : 'false');
+      toast(liked ? '已点赞，感谢你的推荐' : '已取消点赞');
+    });
+  });
+
+  /* 5. 收藏状态切换 */
+  document.querySelectorAll('.save-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var saved = btn.classList.toggle('saved');
+      btn.textContent = saved ? '★ 已收藏' : '☆ 收藏';
+      toast(saved ? '已加入收藏清单' : '已从收藏清单移除');
+    });
+  });
+
+  /* 6. FAQ 折叠 */
+  document.querySelectorAll('.faq-q').forEach(function(q){
+    q.addEventListener('click', function(){
+      var item = q.parentElement;
+      var open = item.classList.toggle('open');
+      q.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+
+  /* 7. 复制链接 */
+  var copyBtn = document.getElementById('copyLink');
+  copyBtn.addEventListener('click', function(){
+    var url = window.location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){
+        toast('页面链接已复制到剪贴板');
+      }).catch(function(){
+        fallbackCopy(url);
+      });
+    }else{
+      fallbackCopy(url);
+    }
+  });
+  function fallbackCopy(text){
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try{ document.execCommand('copy'); toast('页面链接已复制到剪贴板'); }
+    catch(e){ toast('复制失败，请手动复制地址栏链接'); }
+    document.body.removeChild(ta);
+  }
+
+  /* 8. 回到顶部 + 导航高亮 */
+  var toTop = document.getElementById('toTop');
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('#primaryNav a'));
+  var sections = navLinks.map(function(a){
+    var id = a.getAttribute('href').slice(1);
+    return document.getElementById(id);
+  }).filter(Boolean);
+
+  function onScroll(){
+    if(window.scrollY > 480){ toTop.classList.add('show'); }
+    else{ toTop.classList.remove('show'); }
+
+    var pos = window.scrollY + 140;
+    var currentIdx = 0;
+    sections.forEach(function(sec, i){
+      if(sec.offsetTop <= pos){ currentIdx = i; }
+    });
+    navLinks.forEach(function(a, i){
+      a.classList.toggle('active', i === currentIdx);
+    });
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>

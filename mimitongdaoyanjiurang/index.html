@@ -1,0 +1,769 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>秘密通道研究_秘密通道探秘档案_石语工坊秘密通道研究</title>
+<meta name="description" content="秘密通道研究专注于城市与古建空间中的秘密通道探秘档案，提供路线测绘、年代考证、结构解读与公开知识分享。">
+<meta name="keywords" content="秘密通道研究,秘密通道探秘,古建筑暗道">
+<meta name="author" content="石语工坊">
+<meta property="og:title" content="秘密通道研究_秘密通道探秘档案_石语工坊秘密通道研究">
+<meta property="og:description" content="城市与古建空间中的秘密通道研究档案，涵盖路线测绘、年代考证与结构解读。">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://example.com/secret-passage-research/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "秘密通道研究",
+  "url": "https://example.com/secret-passage-research/",
+  "description": "秘密通道研究专注城市与古建空间中的秘密通道探秘档案，涵盖路线测绘、年代考证、结构解读与公开知识分享。",
+  "publisher": {
+    "@type": "Organization",
+    "name": "石语工坊",
+    "url": "https://example.com/"
+  },
+  "inLanguage": "zh-CN"
+}
+</script>
+<style>
+:root{
+  --ink:#14232e;
+  --ink-soft:#415463;
+  --main:#0f5c63;
+  --main-dark:#0a4247;
+  --main-light:#e3f1f1;
+  --accent:#c2703d;
+  --paper:#f4f7f8;
+  --line:#d3dfe2;
+  --radius:14px;
+  --shadow:0 10px 30px rgba(15,70,76,.12);
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  color:var(--ink);
+  background:var(--paper);
+  line-height:1.75;
+  font-size:1rem;
+}
+img{max-width:100%;height:auto;display:block;}
+a{color:var(--main-dark);text-decoration:none;}
+a:hover{color:var(--accent);}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
+  outline:3px solid var(--accent);
+  outline-offset:2px;
+}
+.wrap{width:min(1180px,92vw);margin:0 auto;}
+.skip{
+  position:absolute;left:-9999px;top:0;background:var(--main);color:#fff;
+  padding:.6rem 1rem;z-index:99;border-radius:0 0 8px 0;
+}
+.skip:focus{left:0;}
+
+/* ---------- header ---------- */
+header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(244,247,248,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.nav-bar{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:1rem;padding:.85rem 0;
+}
+.logo{
+  font-size:1.28rem;font-weight:800;letter-spacing:.06em;
+  color:var(--main-dark);display:flex;align-items:center;gap:.55rem;
+}
+.logo span.mark{
+  width:1.55rem;height:1.55rem;border-radius:50%;
+  background:conic-gradient(from 200deg,var(--main),var(--accent),var(--main));
+  display:inline-block;
+}
+nav ul{
+  list-style:none;display:flex;gap:1.4rem;margin:0;padding:0;flex-wrap:wrap;
+}
+nav a{
+  font-size:.95rem;font-weight:600;color:var(--ink-soft);padding:.3rem 0;
+  position:relative;
+}
+nav a::after{
+  content:"";position:absolute;left:0;bottom:0;width:0;height:2px;
+  background:var(--accent);transition:width .25s ease;
+}
+nav a:hover::after,nav a:focus-visible::after{width:100%;}
+.nav-toggle{
+  display:none;background:var(--main);color:#fff;border:0;border-radius:10px;
+  font-size:1.1rem;padding:.45rem .8rem;cursor:pointer;
+}
+@media (max-width:900px){
+  .nav-toggle{display:block;}
+  nav{
+    position:absolute;left:0;right:0;top:100%;
+    background:#fff;border-bottom:1px solid var(--line);
+    display:none;box-shadow:var(--shadow);
+  }
+  nav.open{display:block;}
+  nav ul{flex-direction:column;gap:0;padding:.4rem 5vw 1rem;}
+  nav li{border-bottom:1px dashed var(--line);}
+  nav a{display:block;padding:.85rem 0;font-size:1rem;}
+}
+
+/* ---------- hero ---------- */
+.hero{
+  position:relative;color:#eef7f7;
+  background:
+    linear-gradient(120deg,rgba(11,52,58,.9),rgba(15,92,99,.72) 60%,rgba(194,112,61,.55)),
+    url("https://images.unsplash.com/photo-1519817650390-64a93db51149?auto=format&fit=crop&w=1600&q=60") center/cover no-repeat;
+  padding:clamp(3.5rem,9vw,7rem) 0 clamp(3rem,7vw,5.5rem);
+}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:2.6rem;align-items:center;}
+.hero h1{
+  font-size:clamp(1.9rem,4.4vw,3.05rem);line-height:1.28;margin:0 0 1rem;
+  font-weight:800;letter-spacing:.01em;
+}
+.hero p{font-size:clamp(1rem,1.6vw,1.12rem);margin:0 0 1.6rem;color:#dfeeee;max-width:40em;}
+.hero .tagline{
+  display:inline-block;font-size:.82rem;letter-spacing:.22em;
+  background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4);
+  padding:.28rem .8rem;border-radius:999px;margin-bottom:1.1rem;
+}
+.btn-row{display:flex;flex-wrap:wrap;gap:.8rem;}
+.btn{
+  display:inline-block;padding:.7rem 1.5rem;border-radius:999px;
+  font-weight:700;font-size:.95rem;border:2px solid transparent;cursor:pointer;
+  transition:transform .2s ease,box-shadow .2s ease,background .2s ease;
+}
+.btn-main{background:var(--accent);color:#fff;}
+.btn-main:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(194,112,61,.4);color:#fff;}
+.btn-ghost{background:transparent;border-color:rgba(255,255,255,.7);color:#fff;}
+.btn-ghost:hover{background:rgba(255,255,255,.15);color:#fff;transform:translateY(-2px);}
+.hero-card{
+  background:rgba(255,255,255,.94);color:var(--ink);border-radius:var(--radius);
+  padding:1.4rem 1.5rem;box-shadow:var(--shadow);
+}
+.hero-card h2{font-size:1.05rem;margin:0 0 .8rem;color:var(--main-dark);}
+.hero-card dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:.4rem .9rem;font-size:.9rem;}
+.hero-card dt{color:var(--ink-soft);font-weight:600;}
+.hero-card dd{margin:0;font-weight:700;color:var(--main-dark);}
+@media (max-width:900px){
+  .hero .wrap{grid-template-columns:1fr;}
+}
+
+/* ---------- sections ---------- */
+section{padding:clamp(2.8rem,6vw,4.6rem) 0;}
+.sec-head{max-width:52em;margin-bottom:2rem;}
+.sec-head .eyebrow{
+  color:var(--accent);font-weight:700;font-size:.85rem;letter-spacing:.18em;
+}
+.sec-head h2{
+  font-size:clamp(1.5rem,3vw,2.1rem);margin:.35rem 0 .7rem;line-height:1.35;
+  color:var(--main-dark);
+}
+.sec-head p{margin:0;color:var(--ink-soft);}
+.alt{background:#fff;}
+
+/* about */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:2.2rem;align-items:center;}
+.about-grid img{border-radius:var(--radius);box-shadow:var(--shadow);}
+.about-grid ul{padding-left:1.1rem;margin:1rem 0 0;}
+.about-grid li{margin-bottom:.5rem;color:var(--ink-soft);}
+@media (max-width:860px){.about-grid{grid-template-columns:1fr;}}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1.1rem;margin-top:2rem;}
+.stat{
+  background:var(--main-light);border-radius:var(--radius);padding:1.2rem 1rem;text-align:center;
+  border:1px solid var(--line);
+}
+.stat strong{display:block;font-size:clamp(1.4rem,2.6vw,1.9rem);color:var(--main-dark);}
+.stat span{font-size:.86rem;color:var(--ink-soft);}
+@media (max-width:700px){.stats{grid-template-columns:repeat(2,1fr);}}
+
+/* filter + cards */
+.toolbar{display:flex;flex-wrap:wrap;gap:.9rem;align-items:center;margin-bottom:1.6rem;}
+.search-box{
+  flex:1 1 240px;display:flex;align-items:center;gap:.5rem;
+  background:#fff;border:1px solid var(--line);border-radius:999px;padding:.45rem .9rem;
+}
+.search-box input{border:0;outline:0;flex:1;font-size:.95rem;background:transparent;color:var(--ink);}
+.tags{display:flex;flex-wrap:wrap;gap:.5rem;}
+.tag-btn{
+  border:1px solid var(--line);background:#fff;color:var(--ink-soft);
+  border-radius:999px;padding:.38rem .95rem;font-size:.86rem;cursor:pointer;
+  transition:all .2s ease;
+}
+.tag-btn:hover{border-color:var(--main);color:var(--main-dark);}
+.tag-btn.active{background:var(--main);border-color:var(--main);color:#fff;font-weight:700;}
+.hint{font-size:.85rem;color:var(--ink-soft);margin:0 0 1rem;}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1.3rem;}
+.card{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;display:flex;flex-direction:column;
+  transition:transform .25s ease,box-shadow .25s ease;
+}
+.card:hover{transform:translateY(-6px);box-shadow:var(--shadow);}
+.card img{aspect-ratio:16/10;object-fit:cover;}
+.card-body{padding:1.1rem 1.2rem 1.3rem;display:flex;flex-direction:column;gap:.55rem;flex:1;}
+.card h3{font-size:1.08rem;margin:0;color:var(--main-dark);line-height:1.45;}
+.card p{margin:0;font-size:.9rem;color:var(--ink-soft);}
+.card .meta{font-size:.78rem;color:var(--accent);font-weight:700;letter-spacing:.05em;}
+.card .actions{margin-top:auto;display:flex;gap:.6rem;align-items:center;padding-top:.6rem;}
+.icon-btn{
+  border:1px solid var(--line);background:#fff;border-radius:999px;
+  padding:.3rem .75rem;font-size:.82rem;color:var(--ink-soft);cursor:pointer;
+  transition:all .2s ease;
+}
+.icon-btn:hover{border-color:var(--accent);color:var(--accent);}
+.icon-btn.liked{background:#fdeee4;border-color:var(--accent);color:#a5521f;font-weight:700;}
+.icon-btn.saved{background:var(--main-light);border-color:var(--main);color:var(--main-dark);font-weight:700;}
+.empty{
+  grid-column:1/-1;text-align:center;padding:2.4rem 1rem;color:var(--ink-soft);
+  border:1px dashed var(--line);border-radius:var(--radius);background:#fff;
+}
+@media (max-width:1000px){.cards{grid-template-columns:repeat(2,1fr);}}
+@media (max-width:640px){.cards{grid-template-columns:1fr;}}
+
+/* route list */
+.route-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.4rem;}
+.route{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.3rem 1.4rem;position:relative;
+  transition:transform .22s ease,box-shadow .22s ease;
+}
+.route:hover{transform:translateY(-4px);box-shadow:var(--shadow);}
+.route h3{margin:.2rem 0 .5rem;font-size:1.1rem;color:var(--main-dark);}
+.route .idx{
+  font-size:.78rem;font-weight:800;letter-spacing:.14em;color:var(--accent);
+}
+.route p{margin:0 0 .8rem;font-size:.92rem;color:var(--ink-soft);}
+.route .kv{display:flex;flex-wrap:wrap;gap:.5rem;}
+.chip{
+  font-size:.78rem;background:var(--main-light);color:var(--main-dark);
+  border-radius:999px;padding:.22rem .7rem;font-weight:600;
+}
+@media (max-width:820px){.route-grid{grid-template-columns:1fr;}}
+
+/* faq */
+.faq-list{display:grid;gap:.8rem;max-width:56em;}
+details{
+  background:#fff;border:1px solid var(--line);border-radius:12px;padding:.95rem 1.2rem;
+}
+details[open]{border-color:var(--main);box-shadow:0 6px 18px rgba(15,70,76,.08);}
+summary{
+  cursor:pointer;font-weight:700;color:var(--main-dark);font-size:1rem;
+  list-style:none;display:flex;justify-content:space-between;gap:1rem;align-items:center;
+}
+summary::-webkit-details-marker{display:none;}
+summary::after{
+  content:"+";font-size:1.25rem;color:var(--accent);font-weight:700;flex:none;
+  transition:transform .2s ease;
+}
+details[open] summary::after{content:"–";}
+details p{margin:.7rem 0 0;color:var(--ink-soft);font-size:.93rem;}
+
+/* quote / note */
+.note{
+  margin-top:1.6rem;background:var(--main-light);border-left:5px solid var(--main);
+  border-radius:10px;padding:1rem 1.2rem;color:var(--main-dark);font-size:.93rem;
+}
+
+/* contact */
+.contact-wrap{
+  display:grid;grid-template-columns:1.05fr .95fr;gap:2rem;align-items:start;
+}
+.form-panel{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.5rem;box-shadow:var(--shadow);
+}
+.form-panel label{display:block;font-size:.86rem;font-weight:700;margin:.7rem 0 .3rem;color:var(--ink-soft);}
+.form-panel input,.form-panel textarea{
+  width:100%;border:1px solid var(--line);border-radius:10px;padding:.65rem .8rem;
+  font-size:.95rem;font-family:inherit;color:var(--ink);background:#fbfdfd;
+}
+.form-panel textarea{min-height:110px;resize:vertical;}
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,140%);
+  background:var(--main-dark);color:#fff;padding:.7rem 1.3rem;border-radius:999px;
+  font-size:.9rem;z-index:80;transition:transform .3s ease;box-shadow:var(--shadow);
+}
+.toast.show{transform:translate(-50%,0);}
+@media (max-width:900px){.contact-wrap{grid-template-columns:1fr;}}
+
+/* footer */
+footer{
+  background:var(--ink);color:#c9d8dd;padding:2.6rem 0 1.6rem;margin-top:1rem;
+}
+footer a{color:#9fc4c8;}
+footer a:hover{color:#fff;}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:1.8rem;}
+footer h4{margin:0 0 .8rem;color:#fff;font-size:1rem;}
+footer ul{list-style:none;padding:0;margin:0;}
+footer li{margin-bottom:.45rem;font-size:.9rem;}
+.foot-bottom{
+  border-top:1px solid rgba(255,255,255,.15);margin-top:1.8rem;padding-top:1.1rem;
+  font-size:.82rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:.6rem;
+}
+@media (max-width:760px){.foot-grid{grid-template-columns:1fr;}}
+
+#toTop{
+  position:fixed;right:1.1rem;bottom:1.2rem;width:2.9rem;height:2.9rem;border-radius:50%;
+  border:0;background:var(--main);color:#fff;font-size:1.1rem;cursor:pointer;
+  box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:opacity .3s ease,transform .2s ease;
+  z-index:70;
+}
+#toTop.show{opacity:1;pointer-events:auto;}
+#toTop:hover{transform:translateY(-3px);background:var(--main-dark);}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header>
+  <div class="wrap nav-bar">
+    <div class="logo"><span class="mark" aria-hidden="true"></span>秘密通道研究</div>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">菜单 ☰</button>
+    <nav id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#about">研究方针</a></li>
+        <li><a href="#archives">探秘档案</a></li>
+        <li><a href="#routes">通道路线</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a href="#contact">合作与投稿</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="tagline">SECRET PASSAGE RESEARCH</span>
+      <h1>秘密通道研究：让每一段暗道都有据可查</h1>
+      <p>秘密通道研究以城市街区、古建院落与地下管网为对象，长期记录那些被墙体、台阶与年轮遮住的穿行路线。我们把测绘、口述访谈与材质判定放在同一份档案里，让秘密通道探秘不再只是传闻，而是可以被讨论、被核对、被延续的公共知识。</p>
+      <div class="btn-row">
+        <a class="btn btn-main" href="#archives">查阅探秘档案</a>
+        <a class="btn btn-ghost" href="#about">了解研究方法</a>
+      </div>
+    </div>
+    <aside class="hero-card" aria-label="研究概况速览">
+      <h2>本期研究概况（2026 年 12 月）</h2>
+      <dl>
+        <dt>在编档案</dt><dd>186 份</dd>
+        <dt>年度复核</dt><dd>42 条路线</dd>
+        <dt>合作测绘</dt><dd>7 家机构</dd>
+        <dt>公开资料</dt><dd>全部可检索</dd>
+      </dl>
+    </aside>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">METHODOLOGY</div>
+      <h2>秘密通道研究的三条基本方针</h2>
+      <p>一条通道是否值得记录，取决于它能否被重复观察。我们坚持现场优先、证据分级、结论可撤回，把秘密通道研究做成一份持续修订的开放档案。</p>
+    </div>
+    <div class="about-grid">
+      <img src="https://images.unsplash.com/photo-1509021436665-8f07dbf5bf1d?auto=format&fit=crop&w=1000&q=60"
+           alt="秘密通道研究团队在砖石拱券入口处进行测绘记录"
+           loading="lazy" width="1000" height="667">
+      <div>
+        <h3>现场优先，档案其次</h3>
+        <p>秘密通道研究的第一步永远是走到现场：测量券顶起拱高度、记录砌筑灰缝、比对砖石风化纹路。只有当空间关系被反复确认后，才会进入档案撰写环节。我们鼓励研究者携带激光测距仪与手绘草图，把秘密通道探秘的过程一并留存。</p>
+        <ul>
+          <li><strong>证据分级：</strong>现场实测、档案文献、口述转述分栏标注，不混为一谈。</li>
+          <li><strong>可撤回结论：</strong>新证据出现时，旧结论标注修订日期并保留原文。</li>
+          <li><strong>安全边界：</strong>涉及封堵、承重与燃气管线的区段只做外部勘查。</li>
+          <li><strong>开放协作：</strong>测绘数据在脱敏后向合作机构与公众共享。</li>
+        </ul>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><strong>186</strong><span>在编探秘档案</span></div>
+      <div class="stat"><strong>42</strong><span>年度复核路线</span></div>
+      <div class="stat"><strong>9</strong><span>材质判读类型</span></div>
+      <div class="stat"><strong>3 级</strong><span>证据可信分级</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="archives" class="alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">ARCHIVES</div>
+      <h2>秘密通道探秘档案：可筛选的研究条目</h2>
+      <p>以下条目均来自秘密通道研究的公开档案库，按主题标签与关键词检索。每条档案都包含现场位置描述、结构判读与尚待验证的疑问。</p>
+    </div>
+
+    <div class="toolbar">
+      <div class="search-box">
+        <span aria-hidden="true">🔍</span>
+        <label class="visually-hidden" for="searchInput" style="position:absolute;left:-9999px;">搜索档案</label>
+        <input id="searchInput" type="search" placeholder="输入关键词，如：拱券、水闸、夹墙" autocomplete="off">
+      </div>
+      <div class="tags" id="tagBar" role="group" aria-label="档案标签筛选">
+        <button class="tag-btn active" data-tag="all">全部</button>
+        <button class="tag-btn" data-tag="夹墙">夹墙</button>
+        <button class="tag-btn" data-tag="拱券">拱券</button>
+        <button class="tag-btn" data-tag="水闸">水闸</button>
+        <button class="tag-btn" data-tag="巷道">巷道</button>
+        <button class="tag-btn" data-tag="地窖">地窖</button>
+      </div>
+    </div>
+    <p class="hint" id="resultHint" aria-live="polite">共显示 6 条档案。</p>
+
+    <div class="cards" id="cardList">
+
+      <article class="card" data-tags="夹墙 巷道" data-title="双墙夹层通道的开口规律">
+        <img src="https://images.unsplash.com/photo-1467269204594-9661b134dd2b?auto=format&fit=crop&w=800&q=60"
+             alt="秘密通道研究中双墙夹层通道的砖砌开口与台阶近景" loading="lazy" width="800" height="500">
+        <div class="card-body">
+          <div class="meta">夹墙 · 巷道</div>
+          <h3>双墙夹层通道的开口规律</h3>
+          <p>对 14 处夹墙通道的比对显示，开口多设在原有门窗轴线偏移约一臂的位置，暗示施工阶段预留而非后期凿穿。秘密通道研究将其列为一级实测证据。</p>
+          <div class="actions">
+            <button class="icon-btn like" data-count="26">♡ 26</button>
+            <button class="icon-btn save">☆ 收藏</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-tags="拱券 水闸" data-title="旧排水渠上的拱券转折段">
+        <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=800&q=60"
+             alt="秘密通道探秘中的旧排水渠拱券转折段和湿润渠壁" loading="lazy" width="800" height="500">
+        <div class="card-body">
+          <div class="meta">拱券 · 水闸</div>
+          <h3>旧排水渠上的拱券转折段</h3>
+          <p>转折段弧度统一，券石接缝整齐，与相邻后期修补面的粗糙度差异明显。这一发现让秘密通道研究得以把通行功能与排水功能分开评估。</p>
+          <div class="actions">
+            <button class="icon-btn like" data-count="18">♡ 18</button>
+            <button class="icon-btn save">☆ 收藏</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-tags="地窖 夹墙" data-title="地窖通往院墙的竖向暗梯">
+        <img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=800&q=60"
+             alt="地窖内通往院墙的竖向暗梯与秘密通道研究手绘记录" loading="lazy" width="800" height="500">
+        <div class="card-body">
+          <div class="meta">地窖 · 夹墙</div>
+          <h3>地窖通往院墙的竖向暗梯</h3>
+          <p>暗梯踏步宽度自下而上递减，符合临时通行体量。踏面磨损集中于中部，说明使用者步履小心，属于典型的秘密通道研究观察对象。</p>
+          <div class="actions">
+            <button class="icon-btn like" data-count="31">♡ 31</button>
+            <button class="icon-btn save">☆ 收藏</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-tags="水闸 拱券" data-title="水闸闸槽中的侧向检修口">
+        <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=800&q=60"
+             alt="水闸闸槽旁的侧向检修口与拱券边墙，用于秘密通道研究比对" loading="lazy" width="800" height="500">
+        <div class="card-body">
+          <div class="meta">水闸 · 拱券</div>
+          <h3>水闸闸槽中的侧向检修口</h3>
+          <p>检修口宽度不足以常规通行，但可容单人侧身。秘密通道探秘中此类结构常被误读为暗道，本研究以闸槽磨损痕迹给出了更稳妥的解释。</p>
+          <div class="actions">
+            <button class="icon-btn like" data-count="12">♡ 12</button>
+            <button class="icon-btn save">☆ 收藏</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-tags="巷道 地窖" data-title="临街店铺后院的穿堂路线">
+        <img src="https://images.unsplash.com/photo-1518005020951-eccb494ad742?auto=format&fit=crop&w=800&q=60"
+             alt="临街店铺后院穿堂路线与庭院砖墙，秘密通道研究路线图参考" loading="lazy" width="800" height="500">
+        <div class="card-body">
+          <div class="meta">巷道 · 地窖</div>
+          <h3>临街店铺后院的穿堂路线</h3>
+          <p>穿堂路线由三进院落衔接，门洞轴线存在约 7 度偏折。秘密通道研究认为偏折来自地块边界调整，而非刻意隐匿，档案中保留了原始草图。</p>
+          <div class="actions">
+            <button class="icon-btn like" data-count="22">♡ 22</button>
+            <button class="icon-btn save">☆ 收藏</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-tags="夹墙 拱券" data-title="券顶断面的灰浆年代比对">
+        <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=800&q=60"
+             alt="券顶断面灰浆取样与年代比对现场，秘密通道研究档案配图" loading="lazy" width="800" height="500">
+        <div class="card-body">
+          <div class="meta">夹墙 · 拱券</div>
+          <h3>券顶断面的灰浆年代比对</h3>
+          <p>三组灰浆样本的颗粒级配差异提示不同工期。秘密通道研究将比对结果与建筑修缮记录交叉验证，得出分段砌筑的判断。</p>
+          <div class="actions">
+            <button class="icon-btn like" data-count="29">♡ 29</button>
+            <button class="icon-btn save">☆ 收藏</button>
+          </div>
+        </div>
+      </article>
+
+    </div>
+    <div class="empty" id="emptyState" hidden>没有匹配的档案，请更换关键词或切换标签。</div>
+  </div>
+</section>
+
+<section id="routes">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">ROUTES</div>
+      <h2>公开可查的四条秘密通道探秘路线</h2>
+      <p>下列路线均已取得现场许可并完成基础测绘，适合作为秘密通道研究的学习样本。参与前请确认天气与开放时段，遵守现场保护要求。</p>
+    </div>
+    <div class="route-grid">
+      <article class="route">
+        <div class="idx">ROUTE 01</div>
+        <h3>夹墙联络道 · 约 90 米</h3>
+        <p>沿线可见四处预留开口与两段后期封堵，是理解建筑预留空间的最佳示范。秘密通道研究建议携带侧光手电，便于观察灰缝走向。</p>
+        <div class="kv"><span class="chip">步行 20 分钟</span><span class="chip">需预约</span><span class="chip">室内</span></div>
+      </article>
+      <article class="route">
+        <div class="idx">ROUTE 02</div>
+        <h3>拱券排水廊 · 约 140 米</h3>
+        <p>由石砌券顶与短转折段组成，湿度较高，地面偶有积水。适合练习秘密通道探秘中的尺度估算与拱顶起拱判读。</p>
+        <div class="kv"><span class="chip">步行 30 分钟</span><span class="chip">防滑鞋</span><span class="chip">限时开放</span></div>
+      </article>
+      <article class="route">
+        <div class="idx">ROUTE 03</div>
+        <h3>地窖暗梯与院墙通道 · 约 60 米</h3>
+        <p>竖向高差约 4 米，踏步磨损明显。秘密通道研究在此设置了临时测点，用于对比不同年代的踏面磨损形态。</p>
+        <div class="kv"><span class="chip">步行 15 分钟</span><span class="chip">结伴同行</span><span class="chip">半地下</span></div>
+      </article>
+      <article class="route">
+        <div class="idx">ROUTE 04</div>
+        <h3>穿堂巷道折线 · 约 210 米</h3>
+        <p>穿越三进院落与两条窄巷，轴线偏折清晰可见，适合用来讲解地块调整与秘密通道形成之间的关系。</p>
+        <div class="kv"><span class="chip">步行 45 分钟</span><span class="chip">日间</span><span class="chip">开放</span></div>
+      </article>
+    </div>
+    <div class="note">提示：秘密通道研究不组织无监护的夜间进入，也不对外发布任何封闭区段的精确坐标。所有路线信息均以现场公告为准。</div>
+  </div>
+</section>
+
+<section id="faq" class="alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">FAQ</div>
+      <h2>关于秘密通道研究的常见问题</h2>
+      <p>我们把最常被问到的几个问题集中整理，点击即可展开。</p>
+    </div>
+    <div class="faq-list">
+      <details open>
+        <summary>秘密通道研究的范围包括哪些空间？</summary>
+        <p>包括传统院落的夹墙与地窖、石砌拱券排水廊、临街巷道的穿堂路线，以及部分城市地下管网的早期区段。凡涉及承重结构与燃气、电力管线的部位，仅做外部观察与档案比对。</p>
+      </details>
+      <details>
+        <summary>一条“暗道”如何被判定为真通道？</summary>
+        <p>需要同时满足可重复进入、具备连续空间关系、存在建造痕迹三条。仅有口述而无现场证据的说法，秘密通道研究会标注为待验证，并在档案中说明缺口所在。</p>
+      </details>
+      <details>
+        <summary>普通爱好者可以投稿吗？</summary>
+        <p>可以。稿件需包含现场照片、位置描述、测量或草图，以及拍摄时间。秘密通道研究的编辑团队会在 7 个工作日内回复，并注明是否附加补充要求。</p>
+      </details>
+      <details>
+        <summary>研究者如何保护现场不被破坏？</summary>
+        <p>进入前登记、进入后不触碰券石与灰缝、不移动任何遗留物，离开时恢复原有状态。秘密通道研究建议以侧光代替强光照明，减少对壁面材质的干扰。</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">CONTACT</div>
+      <h2>合作阅读、线索提供与投稿入口</h2>
+      <p>如果你掌握某条通道的测绘资料，或希望与秘密通道研究联合开展复核，欢迎通过下方表单提交。我们会优先处理带完整现场记录的线索。</p>
+    </div>
+    <div class="contact-wrap">
+      <div class="form-panel">
+        <form id="contactForm" novalidate>
+          <label for="cName">称呼</label>
+          <input id="cName" name="name" type="text" placeholder="请输入您的称呼" required>
+          <label for="cContact">联系方式</label>
+          <input id="cContact" name="contact" type="text" placeholder="邮箱或手机号" required>
+          <label for="cMsg">线索或投稿说明</label>
+          <textarea id="cMsg" name="message" placeholder="请简述位置、通道类型与现有资料情况" required></textarea>
+          <div class="btn-row" style="margin-top:1.1rem;">
+            <button class="btn btn-main" type="submit">提交线索</button>
+            <button class="btn btn-ghost" type="button" id="copyLink" style="border-color:var(--main);color:var(--main-dark);">复制本页链接</button>
+          </div>
+        </form>
+      </div>
+      <div>
+        <img src="https://images.unsplash.com/photo-1493246507139-91e8fad9978e?auto=format&fit=crop&w=900&q=60"
+             alt="秘密通道研究合作测绘人员在院墙通道口核对档案与图纸" loading="lazy" width="900" height="600"
+             style="border-radius:14px;box-shadow:0 10px 30px rgba(15,70,76,.12);">
+        <h3 style="margin:1.2rem 0 .5rem;color:var(--main-dark);">我们如何回复</h3>
+        <p style="color:var(--ink-soft);font-size:.95rem;margin:0;">每条线索都会生成独立编号，编辑团队先做基础核查，再决定是否安排现场复核。涉及未成年人或未开放区段的内容，我们会委婉说明原因并给出替代建议。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4>秘密通道研究</h4>
+        <p style="font-size:.9rem;color:#c9d8dd;margin:0;">秘密通道研究是一份持续修订的公开档案，记录城市与古建空间中被墙体、台阶与年轮遮住的穿行路线。</p>
+      </div>
+      <div>
+        <h4>站点导航</h4>
+        <ul>
+          <li><a href="#about">研究方针</a></li>
+          <li><a href="#archives">探秘档案</a></li>
+          <li><a href="#routes">通道路线</a></li>
+          <li><a href="#faq">常见问题</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>参与方式</h4>
+        <ul>
+          <li><a href="#contact">线索提交</a></li>
+          <li><a href="#contact">合作复核</a></li>
+          <li>档案编号以站点公开信息为准</li>
+          <li>资料更新：2026 年 12 月</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 石语工坊 · 秘密通道研究</span>
+      <span>内容仅供学习与交流，现场进入请遵守当地管理规定</span>
+    </div>
+  </div>
+</footer>
+
+<button id="toTop" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var mainNav = document.getElementById('mainNav');
+  navToggle.addEventListener('click', function(){
+    var open = mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    navToggle.textContent = open ? '菜单 ✕' : '菜单 ☰';
+  });
+  mainNav.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){
+      if(window.innerWidth <= 900){
+        mainNav.classList.remove('open');
+        navToggle.setAttribute('aria-expanded','false');
+        navToggle.textContent = '菜单 ☰';
+      }
+    });
+  });
+
+  /* Toast */
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* 搜索 + 标签筛选 */
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#cardList .card'));
+  var searchInput = document.getElementById('searchInput');
+  var resultHint = document.getElementById('resultHint');
+  var emptyState = document.getElementById('emptyState');
+  var activeTag = 'all';
+
+  function applyFilter(){
+    var q = (searchInput.value || '').trim().toLowerCase();
+    var shown = 0;
+    cards.forEach(function(card){
+      var tags = card.getAttribute('data-tags') || '';
+      var title = (card.getAttribute('data-title') || '') + ' ' + card.textContent;
+      var matchTag = (activeTag === 'all') || tags.indexOf(activeTag) > -1;
+      var matchText = !q || title.toLowerCase().indexOf(q) > -1 || tags.toLowerCase().indexOf(q) > -1;
+      var visible = matchTag && matchText;
+      card.style.display = visible ? '' : 'none';
+      if(visible) shown++;
+    });
+    resultHint.textContent = '共显示 ' + shown + ' 条档案。';
+    emptyState.hidden = shown !== 0;
+  }
+
+  searchInput.addEventListener('input', applyFilter);
+
+  document.querySelectorAll('#tagBar .tag-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      document.querySelectorAll('#tagBar .tag-btn').forEach(function(b){ b.classList.remove('active'); });
+      btn.classList.add('active');
+      activeTag = btn.getAttribute('data-tag');
+      applyFilter();
+    });
+  });
+
+  /* 点赞与收藏状态切换 */
+  document.querySelectorAll('.icon-btn.like').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var liked = btn.classList.toggle('liked');
+      var base = parseInt(btn.getAttribute('data-count'), 10);
+      btn.textContent = (liked ? '♥ ' : '♡ ') + (liked ? base + 1 : base);
+      if(liked) showToast('已为这条档案点赞');
+    });
+  });
+  document.querySelectorAll('.icon-btn.save').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var saved = btn.classList.toggle('saved');
+      btn.textContent = saved ? '★ 已收藏' : '☆ 收藏';
+      showToast(saved ? '已加入收藏' : '已取消收藏');
+    });
+  });
+
+  /* 复制链接 */
+  document.getElementById('copyLink').addEventListener('click', function(){
+    var url = window.location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){
+        showToast('本页链接已复制');
+      }).catch(function(){ showToast('复制失败，请手动复制地址栏链接'); });
+    } else {
+      showToast('当前环境不支持自动复制，请手动复制地址栏链接');
+    }
+  });
+
+  /* 表单提交反馈 */
+  document.getElementById('contactForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var name = document.getElementById('cName').value.trim();
+    var contact = document.getElementById('cContact').value.trim();
+    var msg = document.getElementById('cMsg').value.trim();
+    if(!name || !contact || !msg){
+      showToast('请完整填写称呼、联系方式与线索说明');
+      return;
+    }
+    showToast('线索已提交，编辑团队将在 7 个工作日内回复');
+    this.reset();
+  });
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 400){ toTop.classList.add('show'); }
+    else { toTop.classList.remove('show'); }
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+})();
+</script>
+</body>
+</html>

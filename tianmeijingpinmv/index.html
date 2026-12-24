@@ -1,0 +1,835 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>天媒精品mV_高清影视俱乐部_精选片单推荐</title>
+<meta name="description" content="天媒精品mV聚合精选高清片单，提供片单推荐、分类筛选、会员收藏与最新动态，打造便捷的私人影像俱乐部。">
+<meta name="keywords" content="天媒精品mV,高清影视,片单推荐,影视俱乐部">
+<meta name="author" content="天媒精品mV">
+<meta property="og:title" content="天媒精品mV_高清影视俱乐部_精选片单推荐">
+<meta property="og:description" content="天媒精品mV聚合精选高清片单，提供片单推荐、分类筛选、会员收藏与最新动态。">
+<meta property="og:type" content="website">
+<style>
+:root{
+  --primary:#1f5f8b;
+  --primary-dark:#14405f;
+  --primary-light:#e6f0f6;
+  --accent:#e0632f;
+  --accent-soft:#fdece4;
+  --ink:#1a232b;
+  --ink-soft:#4a5a67;
+  --line:#d8e2e9;
+  --bg:#f4f8fb;
+  --card:#ffffff;
+  --radius:14px;
+  --shadow:0 6px 24px rgba(20,64,95,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:16px;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+/* 顶部 */
+.site-header{
+  position:sticky;top:0;z-index:60;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.nav-wrap{
+  max-width:1180px;margin:0 auto;padding:.75rem 1.2rem;
+  display:flex;align-items:center;justify-content:space-between;gap:1rem;
+}
+.logo{
+  font-size:1.15rem;font-weight:800;letter-spacing:.5px;
+  color:var(--primary);display:flex;align-items:center;gap:.5rem;
+}
+.logo .dot{
+  width:.62rem;height:.62rem;border-radius:50%;
+  background:var(--accent);display:inline-block;
+}
+.main-nav ul{
+  list-style:none;margin:0;padding:0;display:flex;gap:.4rem;flex-wrap:wrap;
+}
+.main-nav a{
+  display:block;padding:.4rem .8rem;border-radius:8px;
+  color:var(--ink-soft);font-size:.94rem;transition:background .2s,color .2s;
+}
+.main-nav a:hover,.main-nav a:focus{background:var(--primary-light);color:var(--primary-dark)}
+.main-nav a.is-active{background:var(--primary);color:#fff}
+.menu-toggle{
+  display:none;background:var(--primary-light);border:1px solid var(--line);
+  border-radius:9px;padding:.45rem .7rem;color:var(--primary-dark);
+  font-size:.9rem;font-weight:600;
+}
+@media (max-width:820px){
+  .menu-toggle{display:inline-block}
+  .main-nav{
+    position:absolute;left:0;right:0;top:100%;
+    background:#fff;border-bottom:1px solid var(--line);
+    max-height:0;overflow:hidden;transition:max-height .3s ease;
+  }
+  .main-nav.open{max-height:340px}
+  .main-nav ul{flex-direction:column;padding:.6rem .8rem 1rem;gap:.2rem}
+  .main-nav a{padding:.65rem .9rem}
+}
+
+/* Hero */
+.hero{
+  background:linear-gradient(150deg,var(--primary-dark),var(--primary) 60%,#2a7aa8);
+  color:#fff;padding:64px 1.2rem 72px;position:relative;overflow:hidden;
+}
+.hero::after{
+  content:"";position:absolute;right:-8vw;top:-10vw;width:38vw;height:38vw;
+  background:radial-gradient(circle,rgba(255,255,255,.16),transparent 65%);border-radius:50%;
+}
+.hero-inner{max-width:1180px;margin:0 auto;position:relative;z-index:1}
+.hero-tag{
+  display:inline-block;background:rgba(255,255,255,.18);
+  border:1px solid rgba(255,255,255,.35);
+  padding:.25rem .85rem;border-radius:999px;font-size:.82rem;letter-spacing:1px;margin-bottom:1rem;
+}
+.hero h1{
+  font-size:clamp(1.7rem,4.2vw,2.75rem);line-height:1.3;margin:0 0 .9rem;font-weight:800;
+}
+.hero p{
+  max-width:60ch;font-size:clamp(.95rem,2.2vw,1.08rem);color:#e3f0f8;margin:0 0 2rem;
+}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.8rem}
+.btn{
+  display:inline-block;padding:.7rem 1.5rem;border-radius:10px;font-weight:700;
+  font-size:.95rem;border:2px solid transparent;transition:transform .18s,background .2s,color .2s;
+  cursor:pointer;
+}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{background:#c9521f}
+.btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.6)}
+.btn-ghost:hover{background:rgba(255,255,255,.15)}
+.hero-stats{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin-top:2.6rem;
+  max-width:640px;
+}
+.hero-stats div{background:rgba(255,255,255,.12);border-radius:12px;padding:.85rem 1rem}
+.hero-stats strong{display:block;font-size:1.35rem;color:#fff}
+.hero-stats span{font-size:.8rem;color:#d3e6f1}
+
+/* 通用区块 */
+.section{max-width:1180px;margin:0 auto;padding:64px 1.2rem}
+.section-head{margin-bottom:2rem}
+.section-head h2{
+  font-size:clamp(1.35rem,3vw,1.85rem);margin:0 0 .5rem;color:var(--primary-dark);
+  display:flex;align-items:center;gap:.6rem;
+}
+.section-head h2::before{
+  content:"";width:.32rem;height:1.15em;border-radius:4px;background:var(--accent);
+}
+.section-head p{margin:0;color:var(--ink-soft);max-width:68ch;font-size:.96rem}
+
+/* 分类筛选 */
+.filter-bar{
+  display:flex;flex-wrap:wrap;gap:.55rem;margin-bottom:1.6rem;align-items:center;
+}
+.filter-bar .label{font-size:.88rem;color:var(--ink-soft);margin-right:.2rem}
+.chip{
+  border:1px solid var(--line);background:#fff;color:var(--ink-soft);
+  padding:.35rem .95rem;border-radius:999px;font-size:.88rem;
+  transition:all .2s;
+}
+.chip:hover{border-color:var(--primary);color:var(--primary-dark)}
+.chip.is-active{background:var(--primary);color:#fff;border-color:var(--primary)}
+
+.search-row{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:1.4rem}
+.search-row input{
+  flex:1 1 220px;min-width:180px;padding:.62rem .9rem;border:1px solid var(--line);
+  border-radius:10px;font-size:.95rem;background:#fff;color:var(--ink);
+}
+.search-row input:focus{border-color:var(--primary);outline:none;box-shadow:0 0 0 3px rgba(31,95,139,.15)}
+.search-row button{
+  padding:.62rem 1.2rem;border-radius:10px;border:none;background:var(--primary);color:#fff;
+  font-weight:600;font-size:.93rem;
+}
+.search-row button:hover{background:var(--primary-dark)}
+.filter-hint{font-size:.86rem;color:var(--accent);margin:0 0 1rem;min-height:1.2em}
+
+/* 片单卡片 */
+.grid{
+  display:grid;gap:1.4rem;
+  grid-template-columns:repeat(auto-fill,minmax(255px,1fr));
+}
+.card{
+  background:var(--card);border-radius:var(--radius);overflow:hidden;
+  box-shadow:var(--shadow);display:flex;flex-direction:column;
+  transition:transform .22s ease,box-shadow .22s ease;
+  border:1px solid rgba(216,226,233,.9);
+}
+.card:hover{transform:translateY(-6px);box-shadow:0 14px 34px rgba(20,64,95,.16)}
+.card-thumb{position:relative;aspect-ratio:16/10;background:var(--primary-light)}
+.card-thumb img{width:100%;height:100%;object-fit:cover}
+.card-badge{
+  position:absolute;left:.7rem;top:.7rem;background:rgba(26,35,43,.78);color:#fff;
+  font-size:.74rem;padding:.18rem .6rem;border-radius:999px;letter-spacing:.5px;
+}
+.card-body{padding:1rem 1.05rem 1.15rem;display:flex;flex-direction:column;gap:.55rem;flex:1}
+.card-body h3{margin:0;font-size:1.02rem;color:var(--primary-dark)}
+.card-body p{margin:0;font-size:.88rem;color:var(--ink-soft);flex:1}
+.card-meta{font-size:.78rem;color:#758692;display:flex;justify-content:space-between;gap:.5rem}
+.card-actions{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.3rem}
+.act{
+  flex:1 1 auto;border:1px solid var(--line);background:#fff;border-radius:9px;
+  padding:.4rem .55rem;font-size:.82rem;color:var(--ink-soft);transition:all .2s;
+  display:flex;align-items:center;justify-content:center;gap:.3rem;
+}
+.act:hover{border-color:var(--primary);color:var(--primary-dark);background:var(--primary-light)}
+.act.liked{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+.act.saved{border-color:var(--primary);color:#fff;background:var(--primary)}
+
+/* 特色解析 */
+.feature-grid{display:grid;gap:1.4rem;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.feature{
+  background:#fff;border-radius:var(--radius);padding:1.4rem 1.3rem;
+  border:1px solid var(--line);box-shadow:var(--shadow);
+  transition:border-color .2s,transform .2s;
+}
+.feature:hover{border-color:var(--primary);transform:translateY(-4px)}
+.feature .ico{
+  width:2.6rem;height:2.6rem;border-radius:12px;background:var(--primary-light);
+  color:var(--primary-dark);display:flex;align-items:center;justify-content:center;
+  font-size:1.25rem;margin-bottom:.8rem;
+}
+.feature h3{margin:0 0 .45rem;font-size:1.05rem;color:var(--primary-dark)}
+.feature p{margin:0;font-size:.9rem;color:var(--ink-soft)}
+
+/* 动态时间线 */
+.timeline{list-style:none;margin:0;padding:0;position:relative}
+.timeline::before{
+  content:"";position:absolute;left:.55rem;top:.4rem;bottom:.4rem;width:2px;background:var(--line);
+}
+.timeline li{position:relative;padding:0 0 1.5rem 2rem}
+.timeline li::before{
+  content:"";position:absolute;left:0;top:.5rem;width:.75rem;height:.75rem;border-radius:50%;
+  background:#fff;border:3px solid var(--primary);
+}
+.timeline time{display:block;font-size:.78rem;color:var(--accent);font-weight:700;letter-spacing:.5px}
+.timeline h3{margin:.15rem 0 .3rem;font-size:1rem;color:var(--primary-dark)}
+.timeline p{margin:0;font-size:.9rem;color:var(--ink-soft)}
+
+/* FAQ */
+.faq-list{display:grid;gap:.75rem}
+.faq-item{
+  background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;
+}
+.faq-q{
+  width:100%;text-align:left;background:none;border:none;padding:1rem 1.1rem;
+  font-size:.98rem;font-weight:700;color:var(--primary-dark);
+  display:flex;justify-content:space-between;align-items:center;gap:1rem;
+}
+.faq-q .arrow{transition:transform .25s;color:var(--accent);font-size:.9rem}
+.faq-item.open .faq-q .arrow{transform:rotate(180deg)}
+.faq-a{
+  max-height:0;overflow:hidden;transition:max-height .3s ease;
+  font-size:.9rem;color:var(--ink-soft);
+}
+.faq-a p{margin:0 1.1rem 1rem}
+.faq-item.open .faq-a{max-height:320px}
+
+/* 会员/订阅 */
+.cta-band{
+  background:linear-gradient(135deg,#15425f,#25658f);
+  color:#fff;border-radius:20px;padding:2.6rem 1.6rem;text-align:center;
+  margin:0 auto;max-width:1180px;
+}
+.cta-band h2{margin:0 0 .7rem;font-size:clamp(1.3rem,3vw,1.75rem)}
+.cta-band p{margin:0 auto 1.6rem;max-width:56ch;color:#dceaf3;font-size:.95rem}
+.cta-form{
+  display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap;max-width:520px;margin:0 auto;
+}
+.cta-form input{
+  flex:1 1 220px;padding:.7rem 1rem;border-radius:10px;border:none;font-size:.95rem;
+}
+.cta-form button{
+  padding:.7rem 1.5rem;border-radius:10px;border:none;background:var(--accent);
+  color:#fff;font-weight:700;font-size:.95rem;
+}
+.cta-form button:hover{background:#c9521f}
+.form-msg{font-size:.85rem;margin-top:.9rem;min-height:1.2em;color:#ffd9c4}
+
+/* 页脚 */
+.site-footer{
+  background:#132a3a;color:#c3d4df;margin-top:64px;padding:48px 1.2rem 24px;
+}
+.footer-inner{max-width:1180px;margin:0 auto;display:grid;gap:2rem;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.site-footer h3{color:#fff;font-size:1rem;margin:0 0 .9rem}
+.site-footer p,.site-footer li{font-size:.87rem;color:#a8bcc9}
+.site-footer ul{list-style:none;padding:0;margin:0;display:grid;gap:.45rem}
+.site-footer a:hover{color:#fff;text-decoration:underline}
+.footer-bottom{
+  max-width:1180px;margin:2rem auto 0;padding-top:1.2rem;border-top:1px solid rgba(255,255,255,.12);
+  font-size:.8rem;color:#8aa1b1;display:flex;justify-content:space-between;flex-wrap:wrap;gap:.8rem;
+}
+
+/* 浮动返回顶部 & Toast */
+.to-top{
+  position:fixed;right:1.1rem;bottom:1.1rem;z-index:70;
+  width:2.9rem;height:2.9rem;border-radius:50%;border:none;
+  background:var(--primary);color:#fff;font-size:1.1rem;
+  box-shadow:0 6px 18px rgba(20,64,95,.3);
+  opacity:0;pointer-events:none;transform:translateY(10px);transition:all .25s;
+}
+.to-top.show{opacity:1;pointer-events:auto;transform:translateY(0)}
+.to-top:hover{background:var(--primary-dark)}
+.toast{
+  position:fixed;left:50%;bottom:2.2rem;transform:translate(-50%,20px);
+  background:var(--ink);color:#fff;padding:.65rem 1.2rem;border-radius:10px;
+  font-size:.88rem;z-index:90;opacity:0;pointer-events:none;transition:all .25s;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* 模态 */
+.modal-mask{
+  position:fixed;inset:0;background:rgba(15,30,42,.55);z-index:95;
+  display:none;align-items:center;justify-content:center;padding:1.2rem;
+}
+.modal-mask.show{display:flex}
+.modal{
+  background:#fff;border-radius:16px;max-width:420px;width:100%;padding:1.6rem 1.5rem;
+  box-shadow:0 20px 50px rgba(0,0,0,.25);
+}
+.modal h3{margin:0 0 .6rem;color:var(--primary-dark);font-size:1.1rem}
+.modal p{margin:0 0 1rem;font-size:.9rem;color:var(--ink-soft)}
+.modal input{
+  width:100%;padding:.6rem .85rem;border:1px solid var(--line);border-radius:9px;
+  font-size:.93rem;margin-bottom:.9rem;
+}
+.modal-actions{display:flex;gap:.6rem;justify-content:flex-end}
+.modal-actions button{
+  padding:.55rem 1.1rem;border-radius:9px;border:1px solid var(--line);background:#fff;
+  font-size:.9rem;color:var(--ink-soft);
+}
+.modal-actions button.primary{background:var(--primary);color:#fff;border-color:var(--primary)}
+
+@media (max-width:768px){
+  .section{padding:48px 1rem}
+  .hero{padding:48px 1rem 56px}
+  .hero-stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem}
+  .hero-stats strong{font-size:1.05rem}
+  .cta-band{padding:2rem 1.1rem;border-radius:16px}
+}
+@media (max-width:480px){
+  .hero-stats{grid-template-columns:1fr}
+  .grid{grid-template-columns:1fr}
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"天媒精品mV",
+  "url":"https://www.tianmei-mv.example/",
+  "description":"天媒精品mV聚合精选高清片单，提供片单推荐、分类筛选、会员收藏与最新动态。",
+  "inLanguage":"zh-CN",
+  "potentialAction":{
+    "@type":"SearchAction",
+    "target":"https://www.tianmei-mv.example/?q={search_term_string}",
+    "query-input":"required name=search_term_string"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"Organization",
+  "name":"天媒精品mV",
+  "url":"https://www.tianmei-mv.example/",
+  "slogan":"精选片单，私人影像俱乐部",
+  "foundingDate":"2021"
+}
+</script>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="nav-wrap">
+    <a class="logo" href="#top"><span class="dot"></span>天媒精品mV</a>
+    <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mainNav">☰ 导航</button>
+    <nav class="main-nav" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#lineup" class="is-active">精选片单</a></li>
+        <li><a href="#features">选片解析</a></li>
+        <li><a href="#news">最新动态</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a href="#join">加入俱乐部</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="hero-inner">
+      <span class="hero-tag">私人影像俱乐部</span>
+      <h1 id="heroTitle">天媒精品mV：把值得反复观看的影像，整理成你的私人片单</h1>
+      <p>天媒精品mV聚焦高画质、高口碑的短片与影像作品，由编辑团队每周筛选、标注看点并持续更新。无论你偏爱都市叙事、自然纪录，还是独立实验影像，都能在这里快速找到合适的一支。</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#lineup">浏览精选片单</a>
+        <a class="btn btn-ghost" href="#join">订阅每周推荐</a>
+      </div>
+      <div class="hero-stats">
+        <div><strong>1,280+</strong><span>已收录影像</span></div>
+        <div><strong>46</strong><span>编辑专题</span></div>
+        <div><strong>96%</strong><span>会员续订率</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="lineup" aria-labelledby="lineupTitle">
+    <div class="section-head">
+      <h2 id="lineupTitle">本周精选片单</h2>
+      <p>以下作品均在 2026 年 12 月完成画质复核与字幕校对，可按题材标签筛选，也可用关键词搜索。点击「喜爱」记录你的偏好，点击「收藏」加入稍后观看清单。</p>
+    </div>
+
+    <div class="search-row">
+      <input type="search" id="searchInput" placeholder="输入片名、导演或关键词，如「城市」「纪录」" aria-label="搜索片单">
+      <button type="button" id="searchBtn">搜索</button>
+    </div>
+    <p class="filter-hint" id="filterHint" role="status"></p>
+
+    <div class="filter-bar" role="group" aria-label="题材标签筛选">
+      <span class="label">题材：</span>
+      <button class="chip is-active" data-tag="all">全部</button>
+      <button class="chip" data-tag="都市">都市</button>
+      <button class="chip" data-tag="纪录">纪录</button>
+      <button class="chip" data-tag="音乐">音乐</button>
+      <button class="chip" data-tag="自然">自然</button>
+      <button class="chip" data-tag="实验">实验</button>
+    </div>
+
+    <div class="grid" id="cardGrid">
+
+      <article class="card" data-tag="都市" data-title="城市凌晨四点 都市影像 短片">
+        <div class="card-thumb">
+          <img src="https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=800&q=70" alt="都市凌晨街道的霓虹灯光与空旷路面，用于天媒精品mV都市题材片单配图" loading="lazy">
+          <span class="card-badge">都市</span>
+        </div>
+        <div class="card-body">
+          <h3>城市凌晨四点</h3>
+          <p>一组以凌晨街道为主角的短片合集，记录便利店灯光、清扫工与首班车之间的沉默时刻，适合深夜独处时观看。</p>
+          <div class="card-meta"><span>2026-12-18</span><span>4K · 字幕校对</span></div>
+          <div class="card-actions">
+            <button class="act like-btn" type="button">♥ 喜爱 <span class="like-count">128</span></button>
+            <button class="act save-btn" type="button">☆ 收藏</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-tag="纪录" data-title="潮间带笔记 自然纪录 影像">
+        <div class="card-thumb">
+          <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=70" alt="海边潮间带的浅色沙滩与浪花，天媒精品mV自然纪录类片单封面" loading="lazy">
+          <span class="card-badge">纪录</span>
+        </div>
+        <div class="card-body">
+          <h3>潮间带笔记</h3>
+          <p>跟随一位海岸观察者走过四季潮线，用微距镜头呈现藤壶、寄居蟹与浪花留下的时间刻度，节奏舒缓、适合全家观看。</p>
+          <div class="card-meta"><span>2026-12-14</span><span>4K · 杜比音效</span></div>
+          <div class="card-actions">
+            <button class="act like-btn" type="button">♥ 喜爱 <span class="like-count">96</span></button>
+            <button class="act save-btn" type="button">☆ 收藏</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-tag="音乐" data-title="排练室的第七夜 音乐影像 现场">
+        <div class="card-thumb">
+          <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=800&q=70" alt="昏暗排练室中吉他手调音的画面，用于天媒精品mV音乐题材片单" loading="lazy">
+          <span class="card-badge">音乐</span>
+        </div>
+        <div class="card-body">
+          <h3>排练室的第七夜</h3>
+          <p>一支四人乐队在演出前的七次排练实录，剪辑保留了失误与重来的段落，呈现创作现场最真实的呼吸感。</p>
+          <div class="card-meta"><span>2026-12-10</span><span>1080P · 现场收音</span></div>
+          <div class="card-actions">
+            <button class="act like-btn" type="button">♥ 喜爱 <span class="like-count">73</span></button>
+            <button class="act save-btn" type="button">☆ 收藏</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-tag="自然" data-title="山脊线以北 自然风光 影像">
+        <div class="card-thumb">
+          <img src="https://images.unsplash.com/photo-1454496522488-7a8e488e8606?auto=format&fit=crop&w=800&q=70" alt="清晨云雾中的山脊线远景，天媒精品mV自然风光类推荐图" loading="lazy">
+          <span class="card-badge">自然</span>
+        </div>
+        <div class="card-body">
+          <h3>山脊线以北</h3>
+          <p>以四季为轴的登山影像记录，从春季融雪到冬季薄霜，镜头始终停留在光线与云层交接的那条山脊上。</p>
+          <div class="card-meta"><span>2026-12-06</span><span>4K · 广色域</span></div>
+          <div class="card-actions">
+            <button class="act like-btn" type="button">♥ 喜爱 <span class="like-count">154</span></button>
+            <button class="act save-btn" type="button">☆ 收藏</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-tag="实验" data-title="无旁白叙述 实验影像 短片">
+        <div class="card-thumb">
+          <img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?auto=format&fit=crop&w=800&q=70" alt="抽象光影与胶片质感交织的实验影像画面，天媒精品mV实验题材片单" loading="lazy">
+          <span class="card-badge">实验</span>
+        </div>
+        <div class="card-body">
+          <h3>无旁白叙述</h3>
+          <p>完全不使用对白的实验短片，通过日常物件的特写与声场切换，邀请观众自行拼接故事逻辑，适合反复拉片。</p>
+          <div class="card-meta"><span>2026-12-02</span><span>1080P · 导演注释版</span></div>
+          <div class="card-actions">
+            <button class="act like-btn" type="button">♥ 喜爱 <span class="like-count">61</span></button>
+            <button class="act save-btn" type="button">☆ 收藏</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-tag="都市" data-title="便利店长夜 都市微电影 影像">
+        <div class="card-thumb">
+          <img src="https://images.unsplash.com/photo-1600891964092-4316c288032e?auto=format&fit=crop&w=800&q=70" alt="夜间便利店温暖灯光的室内场景，用于天媒精品mV都市微电影推荐" loading="lazy">
+          <span class="card-badge">都市</span>
+        </div>
+        <div class="card-body">
+          <h3>便利店长夜</h3>
+          <p>十二分钟单镜头微电影，围绕一家 24 小时便利店的夜班店员展开，把城市里短暂的相遇拍得克制而温暖。</p>
+          <div class="card-meta"><span>2026-11-28</span><span>4K · 中英字幕</span></div>
+          <div class="card-actions">
+            <button class="act like-btn" type="button">♥ 喜爱 <span class="like-count">112</span></button>
+            <button class="act save-btn" type="button">☆ 收藏</button>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <section class="section" id="features" aria-labelledby="featuresTitle">
+    <div class="section-head">
+      <h2 id="featuresTitle">天媒精品mV 的选片逻辑</h2>
+      <p>我们不做无限扩张的资源库，而是坚持以「可反复观看」为标准，从画质、叙事完整度与声音设计三个维度为每一支影像打分，只有三项同时达标的作品才会进入精选片单。</p>
+    </div>
+    <div class="feature-grid">
+      <div class="feature">
+        <div class="ico" aria-hidden="true">◎</div>
+        <h3>画质复核机制</h3>
+        <p>所有收录影像都会经过分辨率、码率与色彩范围的人工复核，边缘模糊或压缩痕迹明显的版本不会被纳入天媒精品mV 的正式片单。</p>
+      </div>
+      <div class="feature">
+        <div class="ico" aria-hidden="true">✎</div>
+        <h3>编辑手写看点</h3>
+        <p>每支作品配有编辑撰写的看点说明，标注最佳观看时段、推荐播放设备与值得留意的镜头段落，帮助你在有限时间里高效选择。</p>
+      </div>
+      <div class="feature">
+        <div class="ico" aria-hidden="true">♪</div>
+        <h3>声音与字幕品质</h3>
+        <p>声音设计被视作影像的一半。天媒精品mV 对音轨来源与字幕翻译逐条校对，避免机器翻译造成的断句错误，让观看体验更连贯。</p>
+      </div>
+      <div class="feature">
+        <div class="ico" aria-hidden="true">★</div>
+        <h3>会员偏好学习</h3>
+        <p>你点过的喜爱与收藏会参与每周推荐排序，系统只统计题材维度，不追踪具体观看行为，让私人片单更贴近个人口味而不失隐私。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="news" aria-labelledby="newsTitle">
+    <div class="section-head">
+      <h2 id="newsTitle">天媒精品mV 最新动态</h2>
+      <p>片单更新、专题上线与编辑手记，按时间倒序排列，方便长期关注影像内容的朋友快速了解近期变化。</p>
+    </div>
+    <ul class="timeline">
+      <li>
+        <time datetime="2026-12-22">2026 年 12 月 22 日</time>
+        <h3>冬季主题专题「低温影像」上线</h3>
+        <p>本期专题收录 18 支与雪、雾气、低温光线相关的作品，并在片单页新增「季节」筛选维度，便于按节气查找合适影像。</p>
+      </li>
+      <li>
+        <time datetime="2026-12-16">2026 年 12 月 16 日</time>
+        <h3>画质复核工具完成升级</h3>
+        <p>新版复核流程加入暗部噪点与高光溢出检测，天媒精品mV 已有 300 余支影像完成二次校验，页面上的画质标签同步更新。</p>
+      </li>
+      <li>
+        <time datetime="2026-12-09">2026 年 12 月 9 日</time>
+        <h3>编辑手记：为什么我们坚持人工选片</h3>
+        <p>编辑团队在系统推荐之外保留人工终审环节，重点排除重复题材与过度剪辑的作品，确保每期精选片单的密度与差异化。</p>
+      </li>
+      <li>
+        <time datetime="2026-12-01">2026 年 12 月 1 日</time>
+        <h3>收藏夹支持跨设备同步</h3>
+        <p>会员登录后，收藏与喜爱记录可自动同步至不同设备，稍后观看清单不再受设备限制，切换终端时无需重新整理。</p>
+      </li>
+    </ul>
+  </section>
+
+  <section class="section" id="faq" aria-labelledby="faqTitle">
+    <div class="section-head">
+      <h2 id="faqTitle">常见问题</h2>
+      <p>关于天媒精品mV 的片单更新、会员权益与观看建议，这里整理了几个高频问题，点击标题即可展开查看。</p>
+    </div>
+    <div class="faq-list" id="faqList">
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">天媒精品mV 的片单多久更新一次？<span class="arrow" aria-hidden="true">▾</span></button>
+        <div class="faq-a"><p>精选片单通常每周更新一次，专题页则按季度策划。画质复核通过的新作品会先行进入「最新」区域，经过一轮编辑评估后再并入正式专题。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">收藏和喜爱有什么区别？<span class="arrow" aria-hidden="true">▾</span></button>
+        <div class="faq-a"><p>「喜爱」用于记录即时的观看偏好，会参与每周推荐排序；「收藏」则是稍后观看清单，不会立即影响推荐结果，方便你在空闲时间集中处理。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">推荐在什么设备上观看这些影像？<span class="arrow" aria-hidden="true">▾</span></button>
+        <div class="faq-a"><p>自然与市容类作品适合在大屏设备上观看，实验类短片则建议佩戴耳机在安静环境中观看。每支作品的看点说明里都标注了编辑推荐的播放环境。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">如何提交我自己的影像作品？<span class="arrow" aria-hidden="true">▾</span></button>
+        <div class="faq-a"><p>点击下方「加入俱乐部」区域并留下联系方式即可收到投稿表。我们会先评估画质与声音条件，再安排编辑联系沟通细节。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="join" aria-labelledby="joinTitle">
+    <div class="cta-band">
+      <h2 id="joinTitle">加入天媒精品mV 影像俱乐部</h2>
+      <p>每周一封推荐信，包含三支精选影像、一个主题片单与编辑手记。订阅即可同步收藏夹，并优先获得专题上线提醒。</p>
+      <form class="cta-form" id="joinForm" novalidate>
+        <input type="email" id="joinEmail" placeholder="请输入你的邮箱地址" aria-label="邮箱地址">
+        <button type="submit">立即订阅</button>
+      </form>
+      <p class="form-msg" id="formMsg" role="status"></p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <h3>关于天媒精品mV</h3>
+      <p>天媒精品mV 是一个以人工选片为核心的影像俱乐部，专注高画质短片、纪录与实验影像的整理与推荐，服务于希望把时间花在好作品上的观看者。</p>
+    </div>
+    <div>
+      <h3>站点导航</h3>
+      <ul>
+        <li><a href="#lineup">本周精选片单</a></li>
+        <li><a href="#features">选片逻辑</a></li>
+        <li><a href="#news">最新动态</a></li>
+        <li><a href="#faq">常见问题</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>联系方式</h3>
+      <ul>
+        <li>编辑邮箱：hello@tianmei-mv.example</li>
+        <li>投稿咨询：submit@tianmei-mv.example</li>
+        <li>服务时间：工作日 10:00 - 18:00</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 天媒精品mV 保留所有权利</span>
+    <span>精选影像 · 私人片单 · 持续更新</span>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部">↑</button>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal-mask" id="modalMask" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <h3 id="modalTitle">加入天媒精品mV 俱乐部</h3>
+    <p>请填写常用邮箱，我们将发送投稿表与本周推荐信。该邮箱仅用于订阅与投稿沟通。</p>
+    <input type="email" id="modalEmail" placeholder="example@mail.com" aria-label="邮箱地址">
+    <div class="modal-actions">
+      <button type="button" id="modalCancel">稍后再说</button>
+      <button type="button" class="primary" id="modalConfirm">确认加入</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* 移动端导航折叠 */
+  var menuToggle=document.getElementById('menuToggle');
+  var mainNav=document.getElementById('mainNav');
+  menuToggle.addEventListener('click',function(){
+    var open=mainNav.classList.toggle('open');
+    menuToggle.setAttribute('aria-expanded',open?'true':'false');
+  });
+  mainNav.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click',function(){
+      mainNav.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded','false');
+      mainNav.querySelectorAll('a').forEach(function(x){x.classList.remove('is-active');});
+      a.classList.add('is-active');
+    });
+  });
+
+  /* Toast */
+  var toast=document.getElementById('toast');
+  var toastTimer;
+  function showToast(msg){
+    toast.textContent=msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){toast.classList.remove('show');},2000);
+  }
+
+  /* 筛选与搜索 */
+  var cards=Array.prototype.slice.call(document.querySelectorAll('#cardGrid .card'));
+  var chips=Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var searchInput=document.getElementById('searchInput');
+  var searchBtn=document.getElementById('searchBtn');
+  var filterHint=document.getElementById('filterHint');
+  var activeTag='all';
+
+  function applyFilter(){
+    var q=searchInput.value.trim().toLowerCase();
+    var visible=0;
+    cards.forEach(function(card){
+      var tagMatch=(activeTag==='all')||card.dataset.tag===activeTag;
+      var text=(card.dataset.title+' '+card.textContent).toLowerCase();
+      var qMatch=!q||text.indexOf(q)>-1;
+      var show=tagMatch&&qMatch;
+      card.style.display=show?'':'none';
+      if(show) visible++;
+    });
+    if(q&&activeTag==='all'){
+      filterHint.textContent='已搜索「'+q+'」，匹配 '+visible+' 支影像';
+    }else if(activeTag!=='all'&&q){
+      filterHint.textContent='题材「'+activeTag+'」+ 搜索「'+q+'」共 '+visible+' 支影像';
+    }else if(activeTag!=='all'){
+      filterHint.textContent='当前题材「'+activeTag+'」下共 '+visible+' 支影像';
+    }else{
+      filterHint.textContent='';
+    }
+    if(visible===0){
+      filterHint.textContent='没有找到匹配的影像，试试「城市」「纪录」或「山脊」等关键词。';
+    }
+  }
+  chips.forEach(function(chip){
+    chip.addEventListener('click',function(){
+      chips.forEach(function(c){c.classList.remove('is-active');});
+      chip.classList.add('is-active');
+      activeTag=chip.dataset.tag;
+      applyFilter();
+    });
+  });
+  searchBtn.addEventListener('click',function(){
+    applyFilter();
+    if(filterHint.textContent) showToast('筛选完成');
+  });
+  searchInput.addEventListener('input',applyFilter);
+  searchInput.addEventListener('keydown',function(e){
+    if(e.key==='Enter'){e.preventDefault();applyFilter();}
+  });
+
+  /* 喜爱 / 收藏 */
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var countEl=btn.querySelector('.like-count');
+      var n=parseInt(countEl.textContent,10)||0;
+      var liked=btn.classList.toggle('liked');
+      countEl.textContent=liked?(n+1):Math.max(0,n-1);
+      showToast(liked?'已加入喜爱，推荐将随之调整':'已取消喜爱');
+    });
+  });
+  document.querySelectorAll('.save-btn').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var saved=btn.classList.toggle('saved');
+      btn.textContent=saved?'★ 已收藏':'☆ 收藏';
+      showToast(saved?'已加入稍后观看清单':'已从清单移除');
+    });
+  });
+
+  /* FAQ 折叠 */
+  document.querySelectorAll('.faq-item').forEach(function(item){
+    var q=item.querySelector('.faq-q');
+    q.addEventListener('click',function(){
+      var open=item.classList.toggle('open');
+      q.setAttribute('aria-expanded',open?'true':'false');
+    });
+  });
+
+  /* 订阅表单 */
+  var joinForm=document.getElementById('joinForm');
+  var joinEmail=document.getElementById('joinEmail');
+  var formMsg=document.getElementById('formMsg');
+  joinForm.addEventListener('submit',function(e){
+    e.preventDefault();
+    var v=joinEmail.value.trim();
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){
+      formMsg.textContent='请输入有效的邮箱地址，例如 name@mail.com';
+      return;
+    }
+    formMsg.textContent='订阅成功，本周推荐信将发送至 '+v;
+    joinEmail.value='';
+    showToast('欢迎加入天媒精品mV 俱乐部');
+  });
+
+  /* 回到顶部 */
+  var toTop=document.getElementById('toTop');
+  window.addEventListener('scroll',function(){
+    if(window.scrollY>420){toTop.classList.add('show');}
+    else{toTop.classList.remove('show');}
+  },{passive:true});
+  toTop.addEventListener('click',function(){
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+
+  /* 模态（投稿/加入入口） */
+  var modalMask=document.getElementById('modalMask');
+  var modalEmail=document.getElementById('modalEmail');
+  var modalCancel=document.getElementById('modalCancel');
+  var modalConfirm=document.getElementById('modalConfirm');
+  function openModal(){
+    modalMask.classList.add('show');
+    setTimeout(function(){modalEmail.focus();},50);
+  }
+  function closeModal(){modalMask.classList.remove('show');}
+  modalCancel.addEventListener('click',closeModal);
+  modalMask.addEventListener('click',function(e){
+    if(e.target===modalMask) closeModal();
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape') closeModal();
+  });
+  modalConfirm.addEventListener('click',function(){
+    var v=modalEmail.value.trim();
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){
+      showToast('请填写有效邮箱后再提交');
+      modalEmail.focus();
+      return;
+    }
+    closeModal();
+    showToast('投稿表已发送至 '+v);
+    modalEmail.value='';
+  });
+  /* 通过动态插入按钮提供弹窗入口 */
+  var joinTitleBtn=document.createElement('button');
+  joinTitleBtn.type='button';
+  joinTitleBtn.textContent='我要投稿';
+  joinTitleBtn.className='btn btn-ghost';
+  joinTitleBtn.style.marginTop='1rem';
+  joinTitleBtn.addEventListener('click',openModal);
+  document.getElementById('join').querySelector('.cta-band').appendChild(joinTitleBtn);
+})();
+</script>
+</body>
+</html>
